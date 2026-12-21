@@ -13,6 +13,8 @@
   "buttonSaveKeywords": "Salvar palavras-chave",
   "sectionLogs": "Registros",
   "logsFormat": "Salvo como Year\\MON\\dd.MON.yyyy-HH.mm.ss.txt",
+  "labelInCharacterOnly": "Somente in-character",
+  "inCharacterHint": "Os logs salvos e a transcrição ao vivo mantêm só o RP: falas, gritos, sussurros, emotes, rádio, ligações e mensagens. Tudo continua sendo gravado, então desligar traz o resto de volta.",
   "buttonChangeFolder": "Trocar pasta",
   "buttonOpenFolder": "Abrir pasta",
   "buttonSaveLog": "Salvar agora",

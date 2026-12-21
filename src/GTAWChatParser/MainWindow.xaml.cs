@@ -406,6 +406,7 @@ public partial class MainWindow : Window
         StartupToggle.IsChecked = _config.StartWithWindows;
         TrayStartupToggle.IsChecked = _config.StartMinimizedToTray;
         UpdateToggle.IsChecked = _config.CheckUpdatesOnStartup;
+        InCharacterToggle.IsChecked = _config.InCharacterOnly;
         UpdateTrayStartupEnabled();
         CaseToggle.IsChecked = _config.NotificationCaseSensitive;
         _lastSeconds = _config.ResolvedNotificationSeconds;
@@ -813,7 +814,7 @@ public partial class MainWindow : Window
     private void RenderChat(string snapshot, bool force = false)
     {
         _ = snapshot;
-        string transcript = string.Join("\n", _service.GetTranscript(_config.Keywords, _config.NotificationCaseSensitive));
+        string transcript = string.Join("\n", _service.GetTranscript(_config.Keywords, _config.NotificationCaseSensitive, _config.InCharacterOnly));
         if (!force && transcript == _rendered)
             return;
 
@@ -1004,6 +1005,16 @@ public partial class MainWindow : Window
         bool enabled = StartupToggle.IsChecked == true;
         TrayStartupToggle.IsEnabled = enabled;
         TrayStartupLabel.Opacity = enabled ? 1 : 0.45;
+    }
+
+    private void InCharacter_Changed(object sender, RoutedEventArgs e)
+    {
+        if (_binding)
+            return;
+
+        _config.InCharacterOnly = InCharacterToggle.IsChecked == true;
+        _config.Save();
+        RenderChat(_service.GetSnapshot(), force: true);
     }
 
     private void UpdateCheck_Changed(object sender, RoutedEventArgs e)

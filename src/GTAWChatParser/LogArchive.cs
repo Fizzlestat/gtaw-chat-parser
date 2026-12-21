@@ -7,7 +7,7 @@ public static class LogArchive
 {
     private static readonly Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 
-    public static string Save(string backupDirectory, DateTime startedAt, string content)
+    public static string Save(string backupDirectory, DateTime startedAt, string content, bool inCharacterOnly = false)
     {
         if (string.IsNullOrWhiteSpace(backupDirectory))
             throw new ArgumentException("A log folder is required.", nameof(backupDirectory));
@@ -32,7 +32,13 @@ public static class LogArchive
         File.WriteAllText(temp, content, Utf8NoBom);
         try
         {
-            if (new FileInfo(temp).Length > new FileInfo(destination).Length)
+            // In-character mode compares against the in-character part of the existing file, so a
+            // full log saved earlier in the session can be trimmed without ever losing an RP line.
+            long existing = inCharacterOnly
+                ? Utf8NoBom.GetByteCount(ChatLog.FilterInCharacter(File.ReadAllText(destination, Utf8NoBom)))
+                : new FileInfo(destination).Length;
+            if (new FileInfo(temp).Length > existing ||
+                inCharacterOnly && new FileInfo(temp).Length == existing && new FileInfo(destination).Length > existing)
                 File.Replace(temp, destination, null);
         }
         finally

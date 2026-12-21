@@ -13,6 +13,8 @@
   "buttonSaveKeywords": "Enregistrer les mots-clés",
   "sectionLogs": "Journaux",
   "logsFormat": "Enregistré sous Year\\MON\\dd.MON.yyyy-HH.mm.ss.txt",
+  "labelInCharacterOnly": "In-character uniquement",
+  "inCharacterHint": "Les logs enregistrés et la transcription en direct ne gardent que le RP : paroles, cris, chuchotements, emotes, radio, appels et SMS. Tout reste enregistré : désactiver l'option fait revenir le reste.",
   "buttonChangeFolder": "Changer de dossier",
   "buttonOpenFolder": "Ouvrir le dossier",
   "buttonSaveLog": "Enregistrer",

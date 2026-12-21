@@ -124,4 +124,7 @@ public sealed class ChatSession
     public void MarkClean() => IsDirty = false;
 
     public string ToFileText() => ChatLog.Render(StartedAt, Lines);
+
+    public string ToFileText(bool inCharacterOnly) =>
+        inCharacterOnly ? ChatLog.Render(StartedAt, Lines.Where(ChatLog.IsInCharacter).ToList()) : ToFileText();
 }

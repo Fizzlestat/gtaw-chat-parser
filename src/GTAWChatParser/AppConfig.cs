@@ -39,6 +39,8 @@ public sealed class AppConfig
 
     public string TranscriptFont { get; set; } = "Consolas";
 
+    public bool InCharacterOnly { get; set; }
+
     public bool StartWithWindows { get; set; }
 
     public bool StartMinimizedToTray { get; set; }
@@ -149,6 +151,7 @@ public sealed class AppConfig
         SecondaryColor = HudPalette.NormalizeHex(other.SecondaryColor, "#0C0E12");
         UiFont = string.IsNullOrWhiteSpace(other.UiFont) ? "Segoe UI" : other.UiFont.Trim();
         TranscriptFont = string.IsNullOrWhiteSpace(other.TranscriptFont) ? "Consolas" : other.TranscriptFont.Trim();
+        InCharacterOnly = other.InCharacterOnly;
         StartWithWindows = other.StartWithWindows;
         StartMinimizedToTray = other.StartMinimizedToTray;
         CheckUpdatesOnStartup = other.CheckUpdatesOnStartup;
@@ -255,6 +258,11 @@ public sealed class AppConfig
                     if (value.ValueKind != JsonValueKind.String)
                         return false;
                     TranscriptFont = value.GetString() ?? TranscriptFont;
+                    return true;
+                case "inCharacterOnly":
+                    if (!TryReadBool(value, out bool inCharacterOnly))
+                        return false;
+                    InCharacterOnly = inCharacterOnly;
                     return true;
                 case "startWithWindows":
                     if (!TryReadBool(value, out bool startWithWindows))

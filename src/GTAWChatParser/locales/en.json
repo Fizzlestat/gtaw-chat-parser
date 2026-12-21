@@ -13,6 +13,8 @@
   "buttonSaveKeywords": "Save keywords",
   "sectionLogs": "Logs",
   "logsFormat": "Saved as Year\\MON\\dd.MON.yyyy-HH.mm.ss.txt",
+  "labelInCharacterOnly": "In-character only",
+  "inCharacterHint": "Saved logs and the live transcript keep only RP: speech, shouts, whispers, emotes, radio, phone calls and texts. Everything is still recorded, so turning this off brings the rest back.",
   "buttonChangeFolder": "Change folder",
   "buttonOpenFolder": "Open folder",
   "buttonSaveLog": "Save log now",

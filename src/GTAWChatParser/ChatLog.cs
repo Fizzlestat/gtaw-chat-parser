@@ -34,10 +34,6 @@ public static class ChatLog
         @"^\*\s+\S",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-    private static readonly Regex AdminChat = new(
-        @"^\*\s+\(A\)",
-        RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
-
     private static readonly Regex InCharacter = new(
         @"\bsays(?::|\s+\[low(?:er)?\])",
         RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
@@ -280,13 +276,78 @@ public static class ChatLog
         if (AnnotatedEmote.IsMatch(body))
             return "C2A2DA";
 
-        if (RoleplayAction.IsMatch(body) && !AdminChat.IsMatch(body))
+        if (RoleplayAction.IsMatch(body) && !StaffChat.IsMatch(body))
             return "BB9BD9";
 
         if (InCharacter.IsMatch(body))
             return "FFFFFF";
 
         return null;
+    }
+
+    // Speech: "Name says:", "Name says [low] (to X):", "Name shouts (phone):", "(Car) Name whispers:",
+    // "** [S: 1 | CH: BASE] Name says:", "[PHONE] Operator says:", "Name dice [bajo] (a X):".
+    private static readonly Regex IcSpeech = new(
+        @"^(?:\[!\]\s*)?(?:\((?:Car|Radio|Phone[^)]{0,30})\)\s*|\[PHONE\]\s*|\*\*\s*\[[^\]]*\]\s*)?[^:()\[\]*>]{2,60}?(?:\s\([^)]{1,20}\))?\s(?:says|shouts|whispers|dice|grita|susurra)\b[^:]{0,80}:",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    // Department radio: "** [LSSD -> LAW] Name: text **".
+    private static readonly Regex IcDepartmentRadio = new(
+        @"^\*\*\s*\[[^\]]*->[^\]]*\][^:]{1,60}:",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex IcTextMessage = new(
+        @"^\(iFruit[^)]*\)\s*(?:Message (?:sent to|from)|Mensaje (?:enviado a|de))\b",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+
+    // /me, /do, badges: a single "*" followed by a name or text, not by a short bracketed tag.
+    private static readonly Regex IcEmote = new(
+        @"^\*(?!\*)\s*\S",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    // A "*" line that opens with a short bracketed tag is not roleplay.
+    private static readonly Regex StaffChat = new(
+        @"^\*\s*\([A-Za-z]{1,6}\)",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex SystemEmote = new(
+        @"^\*\s*(?:Mask(?:On|Off):|You have |Your |Has cambiado |Tu )",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    public static bool IsInCharacter(string line)
+    {
+        string body = StripColorCodes(line).Trim();
+        Match time = TimestampPrefix.Match(body);
+        if (time.Success)
+            body = body[time.Length..];
+
+        if (body.Length == 0 || body.StartsWith("((", StringComparison.Ordinal))
+            return false;
+
+        if (IcSpeech.IsMatch(body) || IcDepartmentRadio.IsMatch(body) || IcTextMessage.IsMatch(body) || AnnotatedEmote.IsMatch(body))
+            return true;
+
+        return IcEmote.IsMatch(body) && !StaffChat.IsMatch(body) && !SystemEmote.IsMatch(body);
+    }
+
+    public static string FilterInCharacter(string fileText)
+    {
+        string[] lines = fileText.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
+        StringBuilder builder = new StringBuilder(fileText.Length);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i];
+            if (line.Length == 0)
+                continue;
+
+            if (i == 0 && TryParseHeader(line, out _) || IsInCharacter(line))
+            {
+                builder.Append(line);
+                builder.Append("\r\n");
+            }
+        }
+
+        return builder.ToString();
     }
 
     public static IReadOnlyList<string> FindKeywords(string formattedLine, IEnumerable<string> keywords, bool caseSensitive = false)

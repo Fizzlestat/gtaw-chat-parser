@@ -194,6 +194,11 @@
                                                     <TextBlock x:Name="FolderText" FontFamily="{DynamicResource TranscriptFont}" FontSize="12" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap"/>
                                                 </Border>
                                                 <TextBlock Text="{local:Loc logsFormat}" Style="{StaticResource Hint}" Margin="0,0,0,14"/>
+                                                <DockPanel Margin="0,0,0,6">
+                                                    <CheckBox x:Name="InCharacterToggle" Style="{StaticResource HudToggle}" DockPanel.Dock="Right" Checked="InCharacter_Changed" Unchecked="InCharacter_Changed"/>
+                                                    <TextBlock Text="{local:Loc labelInCharacterOnly}" Style="{StaticResource RowLabel}"/>
+                                                </DockPanel>
+                                                <TextBlock Text="{local:Loc inCharacterHint}" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                                                 <UniformGrid Columns="2" Margin="0,0,0,8">
                                                     <Button Content="{local:Loc buttonChangeFolder}" Style="{StaticResource HudButton}" Margin="0,0,4,0" Click="ChangeFolder_Click"/>
                                                     <Button Content="{local:Loc buttonOpenFolder}" Style="{StaticResource HudButton}" Margin="4,0,0,0" Click="OpenFolder_Click"/>

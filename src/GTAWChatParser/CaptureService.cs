@@ -36,7 +36,7 @@ public sealed class CaptureService : IDisposable
             return _session?.ToFileText() ?? string.Empty;
     }
 
-    public IReadOnlyList<string> GetTranscript(IEnumerable<string> keywords, bool caseSensitive)
+    public IReadOnlyList<string> GetTranscript(IEnumerable<string> keywords, bool caseSensitive, bool inCharacterOnly = false)
     {
         lock (_gate)
         {
@@ -47,6 +47,9 @@ public sealed class CaptureService : IDisposable
             for (int i = 0; i < _session.Lines.Count; i++)
             {
                 string plain = _session.Lines[i];
+                if (inCharacterOnly && !ChatLog.IsInCharacter(plain))
+                    continue;
+
                 string colored = i < _session.DisplayLines.Count ? _session.DisplayLines[i] : plain;
                 lines.Add(ChatLog.ForTranscript(plain, colored, keywords, caseSensitive));
             }
@@ -59,20 +62,22 @@ public sealed class CaptureService : IDisposable
     {
         string? text;
         DateTime startedAt;
+        bool icOnly;
         lock (_gate)
         {
             if (_session == null)
                 return _lastSavedPath;
 
-            text = _session.ToFileText();
+            icOnly = _config.InCharacterOnly;
+            text = _session.ToFileText(icOnly);
             startedAt = _session.StartedAt;
         }
 
-        string path = LogArchive.Save(_config.BackupDirectory, startedAt, text);
+        string path = LogArchive.Save(_config.BackupDirectory, startedAt, text, icOnly);
         lock (_gate)
         {
             _lastSavedPath = path;
-            if (_session != null && _session.ToFileText() == text)
+            if (_session != null && _session.ToFileText(icOnly) == text)
                 _session.MarkClean();
         }
 
@@ -313,7 +318,8 @@ public sealed class CaptureService : IDisposable
             ChatSession? session = ChatSession.TryLoad(File.ReadAllText(AppPaths.JournalPath));
             if (session is { Lines.Count: > 0 })
             {
-                string path = LogArchive.Save(_config.BackupDirectory, session.StartedAt, session.ToFileText());
+                bool icOnly = _config.InCharacterOnly;
+                string path = LogArchive.Save(_config.BackupDirectory, session.StartedAt, session.ToFileText(icOnly), icOnly);
                 lock (_gate)
                     _lastSavedPath = path;
                 AppLog.Info($"Recovered session {path}");

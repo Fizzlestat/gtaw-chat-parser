@@ -13,6 +13,8 @@
   "buttonSaveKeywords": "Guardar palabras clave",
   "sectionLogs": "Registros",
   "logsFormat": "Se guarda como Year\\MON\\dd.MON.yyyy-HH.mm.ss.txt",
+  "labelInCharacterOnly": "Solo in-character",
+  "inCharacterHint": "Los logs guardados y la transcripción en vivo solo conservan el rol: habla, gritos, susurros, emotes, radio, llamadas y mensajes. Todo se sigue grabando, así que al desactivarlo vuelve el resto.",
   "buttonChangeFolder": "Cambiar carpeta",
   "buttonOpenFolder": "Abrir carpeta",
   "buttonSaveLog": "Guardar ahora",

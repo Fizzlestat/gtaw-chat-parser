@@ -13,6 +13,8 @@
   "buttonSaveKeywords": "Salvează cuvintele",
   "sectionLogs": "Jurnale",
   "logsFormat": "Salvat ca Year\\MON\\dd.MON.yyyy-HH.mm.ss.txt",
+  "labelInCharacterOnly": "Doar in-character",
+  "inCharacterHint": "Logurile salvate și transcrierea live păstrează doar RP: vorbire, strigăte, șoapte, emote-uri, stație, apeluri și mesaje. Totul se înregistrează în continuare, așa că dezactivarea aduce restul înapoi.",
   "buttonChangeFolder": "Schimbă dosarul",
   "buttonOpenFolder": "Deschide dosarul",
   "buttonSaveLog": "Salvează acum",

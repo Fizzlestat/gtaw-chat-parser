@@ -13,6 +13,8 @@
   "buttonSaveKeywords": "Сохранить слова",
   "sectionLogs": "Журналы",
   "logsFormat": "Сохраняется как Year\\MON\\dd.MON.yyyy-HH.mm.ss.txt",
+  "labelInCharacterOnly": "Только in-character",
+  "inCharacterHint": "В сохранённых логах и живой ленте остаётся только RP: речь, крики, шёпот, эмоуты, рация, звонки и сообщения. Всё по-прежнему записывается, поэтому при отключении остальное вернётся.",
   "buttonChangeFolder": "Сменить папку",
   "buttonOpenFolder": "Открыть папку",
   "buttonSaveLog": "Сохранить сейчас",

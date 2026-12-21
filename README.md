@@ -41,6 +41,8 @@ A log is written:
 - When you choose **Save log now**.
 - Immediately, if the parser is opened during a session that was already being recorded.
 
+**In-character only** keeps only roleplay in saved logs and the live transcript: speech (says, low, lower, shouts, whispers, phone, loudspeaker, car whispers), emotes (`/me`, `/do`, `/ame`), radio, and text messages. English and Spanish lines are both recognised. Out-of-character chat, PMs, and server messages are left out. Everything is still recorded, so turning it off brings the rest back. If a full log was already saved for the session, the in-character save replaces it.
+
 **Open folder** opens the log folder, or selects the last saved file. After a game close, a desktop notification titled **Log saved** shows the file name. The same notice appears in the window. If the window is minimized or hidden, the taskbar button flashes.
 
 ## Keyword notifications
